@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Atomic Order</title></head>
+<body>
+  <h1>Create Order (Atomic)</h1>
+  {% if message %}<p style="color:green">{{ message }}</p>{% endif %}
+  {% if form.errors %}<pre style="color:red">{{ form.errors }}</pre>{% endif %}
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Submit</button></form>
+  <p>Enable "simulate_error" to confirm atomic rollback.</p>
+</body>
+</html>
